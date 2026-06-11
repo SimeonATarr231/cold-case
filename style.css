@@ -310,6 +310,56 @@ h4 {
   max-width: 56ch;
 }
 
+/* ── REDACTION ── */
+
+.redacted-word {
+  background-color: var(--color-ink);
+  color: transparent;
+  border-radius: 2px;
+  padding: 0 var(--space-1);
+  cursor: default;
+  transition: 
+    background-color 400ms ease,
+    color 400ms ease;
+  user-select: none;
+}
+
+.redacted-word.is-revealed {
+  background-color: transparent;
+  color: var(--color-ink);
+  user-select: text;
+}
+
+.declassify-btn {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  background: none;
+  border: 1px solid var(--color-redaction);
+  color: var(--color-redaction);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  margin-top: var(--space-2);
+}
+
+.declassify-btn:hover {
+  background-color: var(--color-redaction);
+  color: var(--color-surface);
+}
+
+.declassify-btn.is-declassified {
+  border-color: var(--color-muted);
+  color: var(--color-muted);
+  cursor: default;
+  pointer-events: none;
+}
+
 .case-status {
   font-family: var(--font-display);
   font-size: var(--text-sm);

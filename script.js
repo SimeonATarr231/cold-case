@@ -6,6 +6,7 @@ const cases = [
     summary:
       "On the night of March 3rd, 1987, a fire consumed the east wing of the Hargrove Estate in rural Dunmore County. The primary resident, Edmund Hargrove, was found unresponsive outside the structure. Official reports cited electrical fault. Three witnesses later recanted their statements. No charges were filed.",
     status: "Unsolved",
+    redacted: ["Edmund Hargrove", "electrical fault", "Three witnesses"],
   },
   {
     id: "0078",
@@ -13,6 +14,7 @@ const cases = [
     summary:
       "Lena Voss, 34, a cartographer employed by the federal land survey office, vanished on September 11th, 2001 — not in connection with national events, but during a routine field assignment in the Redwater Basin. Her vehicle was recovered. Her instruments were recovered. Lena was not.",
     status: "Missing — No Leads",
+    redacted: ["federal land survey office", "Redwater Basin"],
   },
   {
     id: "0103",
@@ -20,6 +22,7 @@ const cases = [
     summary:
       "Between June and November 2009, seven letters were received by the Aldgate municipal office, each predicting a minor infrastructure failure with precise detail. Each prediction proved accurate within 72 hours. The letters stopped after the seventh. The author was never identified. Handwriting analysis was inconclusive.",
     status: "Closed — Unexplained",
+    redacted: ["Aldgate municipal office", "72 hours", "Handwriting analysis"],
   },
   {
     id: "0119",
@@ -27,6 +30,7 @@ const cases = [
     summary:
       "Victor Callan, a retired forensic accountant, was found deceased in his home office on February 28th, 2014. Cause of death was ruled cardiac arrest. His personal files had been methodically removed — not ransacked, removed. His former employer declined to cooperate with investigators citing attorney-client privilege.",
     status: "Unsolved",
+    redacted: ["forensic accountant", "cardiac arrest", "attorney-client privilege"],
   },
   {
     id: "0137",
@@ -34,6 +38,7 @@ const cases = [
     summary:
       "In August 2019, residents across a twelve-block radius of Whitmore Heights reported identical auditory phenomena between 2:00 and 2:17 AM on three consecutive nights. No broadcast source was identified. Spectrum analysis recorded a frequency with no registered origin. Reports ceased following a visit from two unidentified federal agents.",
     status: "Classified — Refer to Bureau",
+    redacted: ["Whitmore Heights", "Spectrum analysis", "two unidentified federal agents"],
   },
 ];
 
@@ -49,9 +54,42 @@ const caseNumber   = document.getElementById("caseNumber");
 const caseSubject  = document.getElementById("caseSubject");
 const caseSummary  = document.getElementById("caseSummary");
 const caseStatus   = document.getElementById("caseStatus");
+const declassifyBtn = document.getElementById("declassifyBtn");
 const prevBtn      = document.getElementById("prevBtn");
 const nextBtn      = document.getElementById("nextBtn");
 const themeToggle  = document.getElementById("themeToggle");
+
+
+/* Redaction Engine */
+function buildRedactedSummary(summary, redactedPhrases) {
+  let processedText = summary;
+
+  redactedPhrases.forEach((phrase) => {
+    const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escapedPhrase, "g");
+
+    processedText = processedText.replace(
+      regex,
+      `<span class="redacted-word">${phrase}</span>`
+    );
+  });
+
+  return processedText;
+}
+
+
+/* Declassification Handler */
+function handleDeclassify() {
+  const redactedWords = caseSummary.querySelectorAll(".redacted-word");
+
+  redactedWords.forEach((span) => {
+    span.classList.add("is-revealed");
+  });
+
+  declassifyBtn.textContent = "✓ Declassified";
+  declassifyBtn.classList.add("is-declassified");
+}
+
 
 
 /* Render Engine */
@@ -64,12 +102,18 @@ function renderCase(index) {
   // Update card content
   caseNumber.textContent  = `#${activeCase.id}`;
   caseSubject.textContent = activeCase.subject;
-  caseSummary.textContent = activeCase.summary;
+  caseSummary.innerHTML = buildRedactedSummary(
+        activeCase.summary,
+        activeCase.redacted
+    );
   caseStatus.textContent  = activeCase.status;
 
   // Replay the stamp animation
   replayStampAnimation();
 
+
+  declassifyBtn.textContent = "⬛ Request Declassification";
+  declassifyBtn.classList.remove("is-declassified");
   // Update button states
   updateButtons(index);
 }
@@ -149,6 +193,7 @@ function handleThemeToggle() {
 nextBtn.addEventListener("click", handleNext);
 prevBtn.addEventListener("click", handlePrev);
 themeToggle.addEventListener("click", handleThemeToggle);
+declassifyBtn.addEventListener("click", handleDeclassify);
 
 
 /* Initialization */
