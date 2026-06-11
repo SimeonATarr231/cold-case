@@ -1,0 +1,125 @@
+/* Core Design | Reset and Base Typography */
+/* ── LIGHT THEME TOKENS ── */
+[data-theme="light"] {
+  --color-bg:         #F0EDE6;
+  --color-surface:    #FAF8F4;
+  --color-ink:        #0D0D0D;
+  --color-muted:      #6B6560;
+  --color-border:     #C8C2B8;
+  --color-redaction:  #C0392B;
+  --color-stamp:      #8B7355;
+  --color-btn-bg:     #0D0D0D;
+  --color-btn-text:   #F0EDE6;
+}
+
+/* ── DARK THEME TOKENS ── */
+[data-theme="dark"] {
+  --color-bg:         #0D0D0D;
+  --color-surface:    #1A1917;
+  --color-ink:        #F0EDE6;
+  --color-muted:      #9A9590;
+  --color-border:     #2E2B28;
+  --color-redaction:  #E05545;
+  --color-stamp:      #A89070;
+  --color-btn-bg:     #F0EDE6;
+  --color-btn-text:   #0D0D0D;
+}
+
+/* ── TYPOGRAPHY TOKENS ── */
+:root {
+  --font-display:  'Courier Prime', Courier, monospace;
+  --font-body:     'Inter', system-ui, sans-serif;
+
+  --text-xs:    0.6875rem;
+  --text-sm:    0.8125rem;
+  --text-base:  1rem;
+  --text-lg:    1.25rem;
+  --text-xl:    1.625rem;
+  --text-2xl:   2rem;
+
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+
+  --leading-tight:   1.2;
+  --leading-normal:  1.6;
+  --leading-loose:   1.8;
+
+  --tracking-wide:    0.08em;
+  --tracking-wider:   0.14em;
+  --tracking-widest:  0.2em;
+}
+
+/* ── SPACING TOKENS ── */
+:root {
+  --space-1:   0.25rem;
+  --space-2:   0.5rem;
+  --space-3:   0.75rem;
+  --space-4:   1rem;
+  --space-5:   1.25rem;
+  --space-6:   1.5rem;
+  --space-8:   2rem;
+  --space-10:  2.5rem;
+  --space-12:  3rem;
+  --space-16:  4rem;
+}
+
+/* ── TRANSITION TOKENS ── */
+:root {
+  --transition-fast:    150ms ease;
+  --transition-normal:  250ms ease;
+  --transition-slow:    400ms ease;
+}
+
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  transition:
+    background-color var(--transition-slow),
+    color var(--transition-slow);
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
