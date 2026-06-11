@@ -1,0 +1,133 @@
+/* App Data Layer */
+const cases = [
+  {
+    id: "0042",
+    subject: "The Hargrove Estate Fire",
+    summary:
+      "On the night of March 3rd, 1987, a fire consumed the east wing of the Hargrove Estate in rural Dunmore County. The primary resident, Edmund Hargrove, was found unresponsive outside the structure. Official reports cited electrical fault. Three witnesses later recanted their statements. No charges were filed.",
+    status: "Unsolved",
+  },
+  {
+    id: "0078",
+    subject: "Disappearance of Lena Voss",
+    summary:
+      "Lena Voss, 34, a cartographer employed by the federal land survey office, vanished on September 11th, 2001 — not in connection with national events, but during a routine field assignment in the Redwater Basin. Her vehicle was recovered. Her instruments were recovered. Lena was not.",
+    status: "Missing — No Leads",
+  },
+  {
+    id: "0103",
+    subject: "The Aldgate Correspondent",
+    summary:
+      "Between June and November 2009, seven letters were received by the Aldgate municipal office, each predicting a minor infrastructure failure with precise detail. Each prediction proved accurate within 72 hours. The letters stopped after the seventh. The author was never identified. Handwriting analysis was inconclusive.",
+    status: "Closed — Unexplained",
+  },
+  {
+    id: "0119",
+    subject: "Death of Victor Callan",
+    summary:
+      "Victor Callan, a retired forensic accountant, was found deceased in his home office on February 28th, 2014. Cause of death was ruled cardiac arrest. His personal files had been methodically removed — not ransacked, removed. His former employer declined to cooperate with investigators citing attorney-client privilege.",
+    status: "Unsolved",
+  },
+  {
+    id: "0137",
+    subject: "The Whitmore Signal",
+    summary:
+      "In August 2019, residents across a twelve-block radius of Whitmore Heights reported identical auditory phenomena between 2:00 and 2:17 AM on three consecutive nights. No broadcast source was identified. Spectrum analysis recorded a frequency with no registered origin. Reports ceased following a visit from two unidentified federal agents.",
+    status: "Classified — Refer to Bureau",
+  },
+];
+
+
+/* State */
+let currentIndex = 0;
+
+
+/* DOM References */
+const fileCounter  = document.getElementById("fileCounter");
+const dossierCard  = document.getElementById("dossierCard");
+const caseNumber   = document.getElementById("caseNumber");
+const caseSubject  = document.getElementById("caseSubject");
+const caseSummary  = document.getElementById("caseSummary");
+const caseStatus   = document.getElementById("caseStatus");
+const prevBtn      = document.getElementById("prevBtn");
+const nextBtn      = document.getElementById("nextBtn");
+const themeToggle  = document.getElementById("themeToggle");
+
+
+/* Render Engine */
+function renderCase(index) {
+  const activeCase = cases[index];
+
+  // Update file counter
+  fileCounter.textContent = `FILE ${index + 1} OF ${cases.length}`;
+
+  // Update card content
+  caseNumber.textContent  = `#${activeCase.id}`;
+  caseSubject.textContent = activeCase.subject;
+  caseSummary.textContent = activeCase.summary;
+  caseStatus.textContent  = activeCase.status;
+
+  // Replay the stamp animation
+  replayStampAnimation();
+
+  // Update button states
+  updateButtons(index);
+}
+
+
+/* Stamp Animation */
+function replayStampAnimation() {
+  const stamp = dossierCard.querySelector(".card-stamp");
+
+  stamp.style.animation = "none";
+
+  // Force the browser to acknowledge the removal
+  // before reapplying — this is called a reflow.
+  stamp.offsetHeight;
+
+  stamp.style.animation = "";
+}
+
+
+/* Button State */
+function updateButtons(index) {
+  prevBtn.disabled = index === 0;
+  nextBtn.disabled = index === cases.length - 1;
+}
+
+
+/* App Navigation Handlers */
+function handleNext() {
+  if (currentIndex < cases.length - 1) {
+    currentIndex += 1;
+    renderCase(currentIndex);
+  }
+}
+
+function handlePrev() {
+  if (currentIndex > 0) {
+    currentIndex -= 1;
+    renderCase(currentIndex);
+  }
+}
+
+
+/* App Theme Toggle */
+function handleThemeToggle() {
+  const root         = document.documentElement;
+  const currentTheme = root.getAttribute("data-theme");
+  const nextTheme    = currentTheme === "light" ? "dark" : "light";
+
+  root.setAttribute("data-theme", nextTheme);
+  themeToggle.textContent = nextTheme === "dark" ? "☾" : "☀";
+}
+
+
+/* Event Listeners */
+nextBtn.addEventListener("click", handleNext);
+prevBtn.addEventListener("click", handlePrev);
+themeToggle.addEventListener("click", handleThemeToggle);
+
+
+/* Initialization */
+renderCase(currentIndex);
