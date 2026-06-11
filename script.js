@@ -58,6 +58,7 @@ const declassifyBtn = document.getElementById("declassifyBtn");
 const prevBtn      = document.getElementById("prevBtn");
 const nextBtn      = document.getElementById("nextBtn");
 const themeToggle  = document.getElementById("themeToggle");
+const bookmarkBtn = document.getElementById("bookmarkBtn");
 
 
 /* Redaction Engine */
@@ -92,6 +93,40 @@ function handleDeclassify() {
 
 
 
+/* Bookmark Engine */
+function getBookmarks() {
+  const stored = localStorage.getItem("coldcase-bookmarks");
+  return stored ? JSON.parse(stored) : [];
+}
+
+function saveBookmarks(bookmarks) {
+  localStorage.setItem("coldcase-bookmarks", JSON.stringify(bookmarks));
+}
+
+function isBookmarked(caseId) {
+  return getBookmarks().includes(caseId);
+}
+
+function handleBookmark() {
+  const caseId    = cases[currentIndex].id;
+  let bookmarks   = getBookmarks();
+
+  if (bookmarks.includes(caseId)) {
+    // Already bookmarked — remove it
+    bookmarks = bookmarks.filter((id) => id !== caseId);
+    bookmarkBtn.classList.remove("is-bookmarked");
+    bookmarkBtn.querySelector(".bookmark-label").textContent = "FLAG CASE";
+  } else {
+    // Not bookmarked — add it
+    bookmarks.push(caseId);
+    bookmarkBtn.classList.add("is-bookmarked");
+    bookmarkBtn.querySelector(".bookmark-label").textContent = "FLAGGED";
+  }
+
+  saveBookmarks(bookmarks);
+}
+
+
 /* Render Engine */
 function renderCase(index) {
   const activeCase = cases[index];
@@ -110,7 +145,12 @@ function renderCase(index) {
 
   // Replay the stamp animation
   replayStampAnimation();
-
+ 
+  const bookmarked = isBookmarked(activeCase.id);
+  bookmarkBtn.classList.toggle("is-bookmarked", bookmarked);
+  bookmarkBtn.querySelector(".bookmark-label").textContent = bookmarked
+  ? "FLAGGED"
+  : "FLAG CASE";
 
   declassifyBtn.textContent = "⬛ Request Declassification";
   declassifyBtn.classList.remove("is-declassified");
@@ -194,6 +234,7 @@ nextBtn.addEventListener("click", handleNext);
 prevBtn.addEventListener("click", handlePrev);
 themeToggle.addEventListener("click", handleThemeToggle);
 declassifyBtn.addEventListener("click", handleDeclassify);
+bookmarkBtn.addEventListener("click", handleBookmark);
 
 
 /* Initialization */
