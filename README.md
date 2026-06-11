@@ -7,7 +7,7 @@ Built as an original reimagining of the freeCodeCamp Story Telling App project.
 
 ## Live Demo
 
-[View Live](https://[your-username].github.io/cold-case)
+[View Live](https://simeonatarr231.github.io/cold-case/)
 
 ---
 
