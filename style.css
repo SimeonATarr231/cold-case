@@ -220,12 +220,22 @@ h4 {
   flex-direction: column;
   gap: var(--space-6);
   position: relative;
+  opacity: 1;
   box-shadow:
     2px 2px 0px var(--color-border),
     4px 4px 0px color-mix(in srgb, var(--color-border) 50%, transparent);
   transition: background-color var(--transition-slow);
 }
 
+.dossier-card.is-hidden {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.dossier-card.is-visible {
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
 
 /* Classified Stamp */
 .card-stamp {
@@ -346,10 +356,6 @@ h4 {
 
 
 /* App Footer */
-/* ============================================
-   FOOTER
-   ============================================ */
-
 .site-footer {
   display: flex;
   align-items: flex-end;

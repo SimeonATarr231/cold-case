@@ -96,18 +96,40 @@ function updateButtons(index) {
 }
 
 
+/* Transition Engine */
+function transitionToCase(newIndex) {
+  // Step 1 — disable buttons during transition
+  // prevents double-clicking mid-animation
+  prevBtn.disabled = true;
+  nextBtn.disabled = true;
+
+  // Step 2 — fade out
+  dossierCard.classList.remove("is-visible");
+  dossierCard.classList.add("is-hidden");
+
+  // Step 3 — wait for fade out to finish, then update
+  setTimeout(() => {
+    currentIndex = newIndex;
+    renderCase(currentIndex);
+
+    // Step 4 — fade back in
+    dossierCard.classList.remove("is-hidden");
+    dossierCard.classList.add("is-visible");
+  }, 200);
+}
+
+
+
 /* App Navigation Handlers */
 function handleNext() {
   if (currentIndex < cases.length - 1) {
-    currentIndex += 1;
-    renderCase(currentIndex);
+    transitionToCase(currentIndex + 1);
   }
 }
 
 function handlePrev() {
   if (currentIndex > 0) {
-    currentIndex -= 1;
-    renderCase(currentIndex);
+    transitionToCase(currentIndex - 1);
   }
 }
 
@@ -130,4 +152,5 @@ themeToggle.addEventListener("click", handleThemeToggle);
 
 
 /* Initialization */
+dossierCard.classList.add("is-visible");
 renderCase(currentIndex);
