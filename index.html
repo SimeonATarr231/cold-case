@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Case — Classified Dossier Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app-wrapper">
+
+        <header class="site-header">
+            <div class="header-left">
+                <span class="site-label">COLD CASE</span>
+                <span class="site-sublabel">Classified Dossier Archive</span>
+            </div>
+            <div class="header-right">
+                <span class="file-counter" id="fileCounter">FILE 1 OF 5</span>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☀</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <article class="dossier-card" id="dossierCard">
+                <div class="card-stamp">CLASSIFIED</div>
+                <div class="card-meta">
+                    <span class="meta-label">CASE NO.</span>
+                    <span class="meta-value" id="caseNumber">——</span>
+                </div>
+
+                <div class="card-subject">
+                    <span class="meta-label">SUBJECT</span>
+                    <h1 class="subject-title" id="caseSubject">——————————</h1>
+                </div>
+
+                <div class="card-body">
+                    <span class="meta-label">SUMMARY</span>
+                    <p class="case-summary" id="caseSummary"></p>
+                </div>
+
+                <div class="card-footer">
+                    <span class="meta-label">STATUS</span>
+                    <span class="case-status" id="caseStatus">——</span>
+                </div>
+            </article>
+        </main>
+
+        <nav class="navigation" aria-label="Case navigation">
+            <button class="nav-btn" id="prevBtn" aria-label="Previous case">&larr; PREV FILE</button>
+            <button class="nav-btn" id="nextBtn" aria-label="Next case">NEXT FILE &larr;</button>
+        </nav>
+
+    </div>
+</body>
+</html>
